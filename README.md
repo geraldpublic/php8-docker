@@ -1,6 +1,6 @@
 # php8-docker
 
-PHP 8 FPM on Alpine Linux with the PHP extensions needed by web applications such as [Piwigo](https://piwigo.org/): MySQL support, EXIF and GD with JPEG and FreeType.
+PHP 8 FPM on Alpine Linux with the PHP extensions needed by web applications such as [Piwigo](https://piwigo.org/): MySQL support, EXIF, GD with JPEG and FreeType, and mbstring.
 
 Based on the official [`php:8-fpm-alpine`](https://hub.docker.com/_/php) image and rebuilt regularly with current security patches.
 
@@ -17,6 +17,7 @@ Based on the official [`php:8-fpm-alpine`](https://hub.docker.com/_/php) image a
 | `mysqli`, `pdo`, `pdo_mysql` | MySQL / MariaDB access |
 | `exif` | Read photo metadata |
 | `gd` (with JPEG and FreeType) | Image processing, thumbnails, text rendering |
+| `mbstring` | Multibyte string functions (no longer part of the PHP 8.6 base image) |
 
 All other extensions are those of the official PHP image, unchanged. ImageMagick (`imagick`) is **not** included. If you need more extensions, build your own image with `FROM gerald77/php8-docker`.
 
