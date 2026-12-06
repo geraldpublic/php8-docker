@@ -1,9 +1,11 @@
 FROM php:8-fpm-alpine
 
-LABEL version="2026-11-21"
-LABEL description="PHP + Extensions - mysqli/pdo_mysql/exif/gd"
+LABEL version="2026-12-06"
+LABEL description="PHP + Extensions - mysqli/pdo_mysql/exif/gd/mbstring"
 
-RUN docker-php-ext-install mysqli pdo pdo_mysql exif && \
+RUN apk add --no-cache oniguruma oniguruma-dev && \
+  docker-php-ext-install mysqli pdo pdo_mysql exif mbstring && \
+  apk del --no-cache oniguruma-dev && \
   apk add --no-cache freetype libpng libjpeg-turbo freetype-dev libpng-dev libjpeg-turbo-dev && \
    docker-php-ext-configure gd \
     --with-freetype \
